@@ -1,0 +1,28 @@
+
+# Virtual environment
+.venv/ 
+venv/
+
+# Python bytecode and cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE settings
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.env.local
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Testing and linting cache
+.pytest_cache/
+.ruff_cache/
+
+# Generated reports
+reports/
