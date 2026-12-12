@@ -19,7 +19,7 @@ print("\n", "="*20, "\n")
 print(f"Welcome, {username}!",)
 print("\n")
 
-print("===DATA INFORMATION===")
+print("=== DATA INFORMATION ===\n")
 print(f"Number of rows: {len(employees)}")
 print(f"Number of columns: {len(employees[0])}")
 print(f"Columns: {", ".join(employees[0].keys())}\n")
@@ -28,7 +28,23 @@ print(f"Row type: {type(employees[0]).__name__}")
 
 print()
 
+
+print("=== SALARY STATISTICS ===\n")
 salaries=[]
 for sal in employees:
     salaries.append(sal.get("salary"))
-print(salaries)
+# print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
+
+total_salary = 0
+quantity = 0
+for sal in employees:
+    total_salary += sal.get("salary")
+    quantity += 1
+print(f"Total salary: {total_salary:.2f}")
+# Alternative: total_salary = sum(salaries)
+avg_salary = total_salary/quantity
+print(f"Mean salary: {avg_salary:.2f}")
+
+print(f"Minimum salry: {min(salaries):.2f}")
+print(f"Maximum salary: {max(salaries):.2f}")
+print(f"Salary range: {(max(salaries)-min(salaries)):.2f}")
