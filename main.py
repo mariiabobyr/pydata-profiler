@@ -95,4 +95,14 @@ for record in invalid_records:
 
 print()
 
-# 
+# VALIDATION/CONSISTENCY CHECK
+print("=== CONSISTENCY CHECK ===")
+total = valid_age_counter + invalid_age_counter + missing_age_counter
+if total == len(employees):
+    print("Validation check: PASSED")
+else:
+    print("Validation check: FAILED!")
+
+print()
+
+#
