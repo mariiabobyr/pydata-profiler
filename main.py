@@ -80,22 +80,18 @@ missing_age_counter = 0
 invalid_age_counter = 0
 
 for employee in employees:
-    for value in employee.keys():
-        if value == "age":
-            if isinstance(employee.get(value), int) and employee.get(value) >= 0 and employee.get(value) <= 120:
-                valid_age_counter += 1
-            elif employee.get(value) is None:
-                missing_age_counter += 1
-                invalid_records.append(employee)
-            else:
-                invalid_age_counter += 1
-                invalid_records.append(employee)
-        else:
-            continue
+    age = employee.get("age")
+    if type(age) is int and 0 <= age <= 120:
+        valid_age_counter += 1
+    elif age is None:
+        missing_age_counter += 1
+    else:
+        invalid_age_counter += 1
+        invalid_records.append(employee)
 
 print("=== INVALID RECORDS ===")
-for value in invalid_records:
-    print(f"ID: {value.get("id")} | Name: {value.get("name")} | Age: {value.get("age")}")
+for record in invalid_records:
+    print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')}")
 
 print()
 
