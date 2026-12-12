@@ -61,7 +61,6 @@ for employee in employees:
     for value in employee.values():
         if value is None:
             missing_values += 1
-        continue
 
 total_cells = len(employees)*len(employees[0])
 missing_percentage = (missing_values/total_cells)*100
@@ -96,8 +95,11 @@ for record in invalid_records:
 
 print()
 
-# VALIDATION/CONSISTENCY CHECK
-print("=== CONSISTENCY CHECK ===")
+# VALIDATION SUMMARY
+print("=== VALIDATION SUMMARY ===")
+print(f"Valid ages: {valid_age_counter}")
+print(f"Missing ages: {missing_age_counter}")
+print(f"Invalid ages: {invalid_age_counter}")
 total = valid_age_counter + invalid_age_counter + missing_age_counter
 if total == len(employees):
     print("Validation check: PASSED")
