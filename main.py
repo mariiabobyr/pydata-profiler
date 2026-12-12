@@ -1,4 +1,4 @@
-print("Welcome to PyDataProfiler")
+print("=== Welcome to PyDataProfiler ===")
 print("\n") # auch print() 
 employees=[
     {"id":1, "name":"Anna", "age":23, "salary":3200, "city":"Berlin"},
@@ -9,6 +9,7 @@ employees=[
     {"id":5, "name":"Julia", "age":-5, "salary":4200, "city":"München"}
 ]
 
+# MEETING, GREETING, DATA INFORMATION
 username = str(input("What's your name?: ")) # auch ohne str am Anfang geht; str ist default Datentyp bei input
 prog_name = "PyDataProfiler" # PEP 8 Style Guide für Python-Code; Dabei soll man schreiben: variable = variablenname, sondern nicht variable=variablenname
 version = "0.1"
@@ -17,8 +18,7 @@ print(f"\t{prog_name}", "\n")
 print(f"\tVersion {version}")
 print("\n", "="*20, "\n")
 print(f"Welcome, {username}!",)
-print("\n")
-
+print()
 print("=== DATA INFORMATION ===\n")
 print(f"Number of rows: {len(employees)}")
 print(f"Number of columns: {len(employees[0])}")
@@ -29,7 +29,7 @@ print(f"Row type: {type(employees[0]).__name__}")
 print()
 
 
-print("=== SALARY STATISTICS ===\n")
+# SALARY STATISTICS
 salaries=[]
 for sal in employees:
     salaries.append(sal.get("salary"))
@@ -40,11 +40,36 @@ quantity = 0
 for sal in employees:
     total_salary += sal.get("salary")
     quantity += 1
+
+print("=== SALARY STATISTICS ===\n")
 print(f"Total salary: {total_salary:.2f}")
 # Alternative: total_salary = sum(salaries)
 avg_salary = total_salary/quantity
 print(f"Mean salary: {avg_salary:.2f}")
-
 print(f"Minimum salry: {min(salaries):.2f}")
 print(f"Maximum salary: {max(salaries):.2f}")
 print(f"Salary range: {(max(salaries)-min(salaries)):.2f}")
+
+print()
+
+
+# DATA QUALITY
+missing_values = 0
+for employee in employees:
+    for value in employee.values():
+        if value is None:
+            missing_values += 1
+        continue
+
+total_cells = len(employees)*len(employees[0])
+missing_percentage = (missing_values/total_cells)*100
+
+print("=== DATA QUALITY ===\n")
+print(f"Total cells: {total_cells}")
+print(f"Missing values: {missing_values}")
+print(f"Missing percentage: {missing_percentage:.2f}%")
+
+print()
+
+
+#
