@@ -55,6 +55,7 @@ print()
 
 # DATA QUALITY
 missing_values = 0
+
 for employee in employees:
     for value in employee.values():
         if value is None:
@@ -72,4 +73,30 @@ print(f"Missing percentage: {missing_percentage:.2f}%")
 print()
 
 
-#
+# INVALID RECORDS
+invalid_records = []
+valid_age_counter = 0
+missing_age_counter = 0
+invalid_age_counter = 0
+
+for employee in employees:
+    for value in employee.keys():
+        if value == "age":
+            if isinstance(employee.get(value), int) and employee.get(value) >= 0 and employee.get(value) <= 120:
+                valid_age_counter += 1
+            elif employee.get(value) is None:
+                missing_age_counter += 1
+                invalid_records.append(employee)
+            else:
+                invalid_age_counter += 1
+                invalid_records.append(employee)
+        else:
+            continue
+
+print("=== INVALID RECORDS ===")
+for value in invalid_records:
+    print(f"ID: {value.get("id")} | Name: {value.get("name")} | Age: {value.get("age")}")
+
+print()
+
+# 
