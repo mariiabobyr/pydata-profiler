@@ -33,7 +33,8 @@ print()
 salaries=[]
 for sal in employees:
     salaries.append(sal.get("salary"))
-# print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
+# Alternative: salaries = [sal.get("salary") for sal in employees]
+#print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
 
 total_salary = 0
 quantity = 0
@@ -46,7 +47,7 @@ print(f"Total salary: {total_salary:.2f}")
 # Alternative: total_salary = sum(salaries)
 avg_salary = total_salary/quantity
 print(f"Mean salary: {avg_salary:.2f}")
-print(f"Minimum salry: {min(salaries):.2f}")
+print(f"Minimum salary: {min(salaries):.2f}")
 print(f"Maximum salary: {max(salaries):.2f}")
 print(f"Salary range: {(max(salaries)-min(salaries)):.2f}")
 
@@ -102,6 +103,15 @@ if total == len(employees):
     print("Validation check: PASSED")
 else:
     print("Validation check: FAILED!")
+
+print()
+
+# VALID AGE ANALYSIS
+print("=== VALID AGE ANALYSIS ===")
+valid_age = [employee.get("age") for employee in employees if type(employee.get("age")) is int and 0 <= employee.get("age") <= 120]
+#print(valid_age) -> [23, 31, 28, 28]
+mean_valid_age = sum(valid_age)/len(valid_age)
+print(f"Mean valid age: {mean_valid_age:.2f}")
 
 print()
 
