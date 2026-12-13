@@ -20,7 +20,7 @@ print(f"Welcome, {username}!")
 
 print() # auch print("\n")
 
-def dataset_info ():
+def dataset_info():
     # DATA INFORMATION
     print("=== DATA INFORMATION ===\n")
     print(f"Number of rows: {len(employees)}")
@@ -41,18 +41,20 @@ def salary_statistics():
 
     total_salary = 0
     quantity = 0
-    for sal in employees:
-        total_salary += sal.get("salary")
+    for employee in employees:
+        total_salary += employee.get("salary")
         quantity += 1
 
     print("=== SALARY STATISTICS ===\n")
     print(f"Total salary: {total_salary:.2f}")
     # Alternative: total_salary = sum(salaries)
     avg_salary = total_salary/quantity
+    min_salary = min(salaries)
+    max_salary = max(salaries)
     print(f"Mean salary: {avg_salary:.2f}")
-    print(f"Minimum salary: {min(salaries):.2f}")
-    print(f"Maximum salary: {max(salaries):.2f}")
-    print(f"Salary range: {(max(salaries)-min(salaries)):.2f}")
+    print(f"Minimum salary: {min_salary:.2f}")
+    print(f"Maximum salary: {max_salary:.2f}")
+    print(f"Salary range: {max_salary - min_salary:.2f}")
 
     print()
 
