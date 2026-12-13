@@ -230,6 +230,23 @@ city: {missing_values.get("city")} ({(missing_values.get("city")/len(employees))
 
 print()
 
-# Sort Salary Values
-sorted_salaries = sorted(salaries)
-print(f"Sorted salaries: {sorted_salaries}")
+# Sort
+# sorted_salaries = sorted(salaries)
+# print(f"Sorted salaries: {sorted_salaries}")
+# ursprüngliche Liste salaries ist nicht geändert
+
+print("=== CITY RANKING ===\n")
+sorted_cities = sorted(city_frequencies)
+
+for city in sorted_cities:
+    print(f"{city}: {city_frequencies[city]}\n")
+
+print("=== MISSING VALUE RANKING ===\n")
+sorted_missing_values = sorted(missing_values)
+
+for missing_value in sorted_missing_values:
+    print(f"{missing_value}: {missing_values[missing_value]}")
+
+print()
+
+#
