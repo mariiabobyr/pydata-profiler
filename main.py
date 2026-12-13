@@ -123,6 +123,7 @@ print()
 
 # Detect Duplicate Records, Analysis: Es geht um Exact Duplicates
 print("=== DUPLICATES EXPLORING ===\n")
+
 seen_records = set()
 duplicate_records = []
 
@@ -144,6 +145,50 @@ print()
 print("=== DUPLICATE RECORDS ===\n")
 for record in duplicate_records:
     print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')} | Salary: {record.get('salary')} | City: {record.get('city')}")
+
+print()
+
+# Frequency Analysis
+print("=== CITY FREQUENCY ANALYSIS ===\n")
+
+cities = []
+
+for employee in employees:
+    if not employee.get("city") in cities:
+        cities.append(employee.get("city"))
+    else:
+        pass
+
+city_frequencies = {city: 0 for city in cities}
+
+for employee in employees:
+    if employee.get("city") == "Berlin":
+        city_frequencies["Berlin"] += 1
+    elif employee.get("city") == "Stuttgart":
+        city_frequencies["Stuttgart"] += 1
+    elif employee.get("city") == "Leipzig":
+        city_frequencies["Leipzig"] += 1
+    elif employee.get("city") == "München":
+        city_frequencies["München"] += 1
+
+unique_cities = set()
+
+for employee in employees:
+    if not employee.get("city") in unique_cities:
+        unique_cities.add(employee.get("city"))
+    else:
+        pass
+
+
+print(f"""Berlin: {city_frequencies.get("Berlin")} ({(city_frequencies.get("Berlin")/len(employees)) * 100:.2f}%)
+Stuttgart: {city_frequencies.get("Stuttgart")} ({(city_frequencies.get("Stuttgart")/len(employees)) * 100:.2f}%)
+Leipzig: {city_frequencies.get("Leipzig")} ({(city_frequencies.get("Leipzig")/len(employees)) * 100:.2f}%)
+München: {city_frequencies.get("München")} ({(city_frequencies.get("München")/len(employees)) * 100:.2f}%)""")
+print(f"Unique cities: {len(unique_cities)}\n")
+
+for city, anzahl in city_frequencies.items():
+    balken = "█" * anzahl
+    print(f"{city:<10} | {balken} ({anzahl})") # city:<10 bedeutet, dass der gesamte Block der Länge 10 ist "Berlin    " ... Name der Stadt(6 Buchstaben) und 4 Leerzeichen; Die Länge des Blöcks beträgt maximal 10
 
 print()
 
