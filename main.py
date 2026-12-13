@@ -184,7 +184,7 @@ print(f"""Berlin: {city_frequencies.get("Berlin")} ({(city_frequencies.get("Berl
 Stuttgart: {city_frequencies.get("Stuttgart")} ({(city_frequencies.get("Stuttgart")/len(employees)) * 100:.2f}%)
 Leipzig: {city_frequencies.get("Leipzig")} ({(city_frequencies.get("Leipzig")/len(employees)) * 100:.2f}%)
 München: {city_frequencies.get("München")} ({(city_frequencies.get("München")/len(employees)) * 100:.2f}%)""")
-print(f"Unique cities: {len(unique_cities)}\n")
+print(f"Unique cities: {len(unique_cities)}\n") # theoretisch kann man einfach len(city_frequencies) eingeben und kein extra set erstellen
 
 for city, anzahl in city_frequencies.items():
     balken = "█" * anzahl
@@ -192,4 +192,44 @@ for city, anzahl in city_frequencies.items():
 
 print()
 
-#
+# Missing Values per Column
+print("=== MISSING VALUES PER COLUMN ===\n")
+
+for employee in employees:
+    missing_values = {key: 0 for key in employee.keys()}
+
+
+for employee in employees:
+    for key in employee.keys():
+        if employee.get(key) is None:
+            missing_values[key] += 1
+        else:
+            pass
+
+column_quality_summary = {key: {} for key in employees[0].keys()}
+
+for key in column_quality_summary.keys():
+    column_quality_summary[key].update({"present": 0, "missing": 0, "missing percentage (in %)": 0.00})
+
+for employee in employees:
+    for key in employee.keys():
+        if employee[key] is None:
+            column_quality_summary[key]["missing"] += 1
+        else:
+            column_quality_summary[key]["present"] += 1
+
+for key in column_quality_summary.keys():
+    if column_quality_summary[key]["missing"] >= 1:
+        column_quality_summary[key]["missing percentage (in %)"] = column_quality_summary[key]["missing"]/len(employees) * 100
+
+print(f"""id: {missing_values.get("id")} ({(missing_values.get("id")/len(employees)) * 100:.2f}%)
+name: {missing_values.get("name")} ({(missing_values.get("name")/len(employees)) * 100:.2f}%)
+age: {missing_values.get("age")} ({(missing_values.get("age")/len(employees)) * 100:.2f}%)
+salary: {missing_values.get("salary")} ({(missing_values.get("salary")/len(employees)) * 100:.2f}%)
+city: {missing_values.get("city")} ({(missing_values.get("city")/len(employees)) * 100:.2f}%)""")
+
+print()
+
+# Sort Salary Values
+sorted_salaries = sorted(salaries)
+print(f"Sorted salaries: {sorted_salaries}")
