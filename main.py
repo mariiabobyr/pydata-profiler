@@ -33,7 +33,7 @@ print()
 salaries=[]
 for sal in employees:
     salaries.append(sal.get("salary"))
-# Alternative: salaries = [sal.get("salary") for sal in employees]
+# Alternative: List Comprehension: salaries = [sal.get("salary") for sal in employees]
 #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
 
 total_salary = 0
@@ -89,14 +89,14 @@ for employee in employees:
         invalid_age_counter += 1
         invalid_records.append(employee)
 
-print("=== INVALID RECORDS ===")
+print("=== INVALID RECORDS ===\n")
 for record in invalid_records:
     print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')}")
 
 print()
 
 # VALIDATION SUMMARY
-print("=== VALIDATION SUMMARY ===")
+print("=== VALIDATION SUMMARY ===\n")
 print(f"Valid ages: {valid_age_counter}")
 print(f"Missing ages: {missing_age_counter}")
 print(f"Invalid ages: {invalid_age_counter}")
@@ -109,11 +109,41 @@ else:
 print()
 
 # VALID AGE ANALYSIS
-print("=== VALID AGE ANALYSIS ===")
+print("=== VALID AGE ANALYSIS ===\n")
 valid_age = [employee.get("age") for employee in employees if type(employee.get("age")) is int and 0 <= employee.get("age") <= 120]
 #print(valid_age) -> [23, 31, 28, 28]
 mean_valid_age = sum(valid_age)/len(valid_age)
 print(f"Mean valid age: {mean_valid_age:.2f}")
+
+print()
+
+# Record Signatures: Für jeden Mitarbeiter w. eine hashbare Repräsentation mithilfe eines Tupels erstellt
+# for employee in employees:
+#     print(tuple(employee.values()))
+
+# Detect Duplicate Records, Analysis: Es geht um Exact Duplicates
+print("=== DUPLICATES EXPLORING ===\n")
+seen_records = set()
+duplicate_records = []
+
+for employee in employees:
+    if not tuple(employee.items()) in seen_records:
+        seen_records.add(tuple(employee.items()))
+    else:
+        duplicate_records.append(employee)
+
+duplicate_count = len(employees)-len(seen_records)
+
+print(f"Total records: {len(employees)}")
+print(f"Unique records: {len(seen_records)}")
+print(f"Duplicate records: {duplicate_count}")
+print(f"Duplicate percentage: {(duplicate_count/len(employees)) * 100:.2f}%")
+
+print()
+
+print("=== DUPLICATE RECORDS ===\n")
+for record in duplicate_records:
+    print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')} | Salary: {record.get('salary')} | City: {record.get('city')}")
 
 print()
 
