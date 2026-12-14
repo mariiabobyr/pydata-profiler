@@ -134,7 +134,7 @@ def duplicate_analysis():
     duplicate_records = []
 
     for employee in employees:
-        if not tuple(employee.items()) in seen_records:
+        if tuple(employee.items()) not in seen_records:
             seen_records.add(tuple(employee.items()))
         else:
             duplicate_records.append(employee)
@@ -161,41 +161,26 @@ def city_freq_analysis():
     cities = []
 
     for employee in employees:
-        if not employee.get("city") in cities:
-            cities.append(employee.get("city"))
-        else:
-            pass
+        cities.append(employee.get("city"))
 
     city_frequencies = {city: 0 for city in cities}
 
-    for employee in employees:
-        if employee.get("city") == "Berlin":
-            city_frequencies["Berlin"] += 1
-        elif employee.get("city") == "Stuttgart":
-            city_frequencies["Stuttgart"] += 1
-        elif employee.get("city") == "Leipzig":
-            city_frequencies["Leipzig"] += 1
-        elif employee.get("city") == "München":
-            city_frequencies["München"] += 1
-
-    unique_cities = set()
-
-    for employee in employees:
-        if not employee.get("city") in unique_cities:
-            unique_cities.add(employee.get("city"))
-        else:
-            pass
-
-
-    print(f"""Berlin: {city_frequencies.get("Berlin")} ({(city_frequencies.get("Berlin")/len(employees)) * 100:.2f}%)
-    Stuttgart: {city_frequencies.get("Stuttgart")} ({(city_frequencies.get("Stuttgart")/len(employees)) * 100:.2f}%)
-    Leipzig: {city_frequencies.get("Leipzig")} ({(city_frequencies.get("Leipzig")/len(employees)) * 100:.2f}%)
-    München: {city_frequencies.get("München")} ({(city_frequencies.get("München")/len(employees)) * 100:.2f}%)""")
-    print(f"Unique cities: {len(unique_cities)}\n") # theoretisch kann man einfach len(city_frequencies) eingeben und kein extra set erstellen
+    for city in cities:
+        city_frequencies[city] += 1
+    # Alternative:
+    # for city in cities:
+    #   city_frequencies[city] = city_frequencies.get(city, 0) + 1
 
     for city, anzahl in city_frequencies.items():
-        balken = "█" * anzahl
-        print(f"{city:<10} | {balken} ({anzahl})") # city:<10 bedeutet, dass der gesamte Block der Länge 10 ist "Berlin    " ... Name der Stadt(6 Buchstaben) und 4 Leerzeichen; Die Länge des Blöcks beträgt maximal 10
+        print(f"{city}: {anzahl} ({(anzahl/len(employees)) * 100:.2f}%)")
+    print(f"Total: {len(cities)}")
+    print(f"Unique cities: {len(set(cities))}\n")
+    # theoretisch kann man einfach len(city_frequencies)
+    # eingeben und kein extra set erstellen
+
+    # for city, anzahl in city_frequencies.items():
+    #     balken = "█" * anzahl
+    #     print(f"{city:<10} | {balken} ({anzahl})") # city:<10 bedeutet (minimale Feldbreite), dass der gesamte Block der Länge 10 ist "Berlin    " ... Name der Stadt(6 Buchstaben) und 4 Leerzeichen; Die Länge des Blocks beträgt maximal 10
 
     print()
 
@@ -203,21 +188,10 @@ def missing_values():
     # Missing Values per Column
     print("=== MISSING VALUES PER COLUMN ===\n")
 
-    for employee in employees:
-        missing_values = {key: 0 for key in employee.keys()}
-
-
-    for employee in employees:
-        for key in employee.keys():
-            if employee.get(key) is None:
-                missing_values[key] += 1
-            else:
-                pass
-
     column_quality_summary = {key: {} for key in employees[0].keys()}
 
     for key in column_quality_summary.keys():
-        column_quality_summary[key].update({"present": 0, "missing": 0, "missing percentage (in %)": 0.00})
+        column_quality_summary[key].update({"present": 0, "missing": 0, "missing percentage": 0.00})
 
     for employee in employees:
         for key in employee.keys():
@@ -228,107 +202,78 @@ def missing_values():
 
     for key in column_quality_summary.keys():
         if column_quality_summary[key]["missing"] >= 1:
-            column_quality_summary[key]["missing percentage (in %)"] = column_quality_summary[key]["missing"]/len(employees) * 100
+            column_quality_summary[key]["missing percentage"] = column_quality_summary[key]["missing"]/len(employees) * 100
 
-    print(f"""id: {missing_values.get("id")} ({(missing_values.get("id")/len(employees)) * 100:.2f}%)
-    name: {missing_values.get("name")} ({(missing_values.get("name")/len(employees)) * 100:.2f}%)
-    age: {missing_values.get("age")} ({(missing_values.get("age")/len(employees)) * 100:.2f}%)
-    salary: {missing_values.get("salary")} ({(missing_values.get("salary")/len(employees)) * 100:.2f}%)
-    city: {missing_values.get("city")} ({(missing_values.get("city")/len(employees)) * 100:.2f}%)""")
-
-    print()
-
-def sort():
-    # Sort
-    # sorted_salaries = sorted(salaries)
-    # print(f"Sorted salaries: {sorted_salaries}")
-    # ursprüngliche Liste salaries ist nicht geändert
-
-    print("=== CITY RANKING ===\n")
-    sorted_cities = sorted(city_frequencies)
-
-    for city in sorted_cities:
-        print(f"{city}: {city_frequencies[city]}\n")
-
-    print("=== MISSING VALUE RANKING ===\n")
-    sorted_missing_values = sorted(missing_values)
-
-    for missing_value in sorted_missing_values:
-        print(f"{missing_value}: {missing_values[missing_value]}")
+    for key in column_quality_summary.keys():
+        print(f"{key}: {column_quality_summary[key]["missing"]} ({(column_quality_summary[key]["missing"]/len(employees)) * 100:.2f}%)")
 
     print()
 
 def menu():
-    print("""Select an anylysis:
-    1. Dataset information
-    2. Salary statistics
-    3. Data quality analysis
-    4. Age validation
-    5. Duplicate analysis
-    6. City frequency analysis
-    7. Missing values per column
-    8. Full analysis
-    0. Exit""")
-    choice = int(input("Enter your choice: "))
-    while choice < 0 or choice > 8:
-        print("Invalid choice! Please try again!")
-        choice = int(input("Enter your choice: "))
-
-    if choice == 1:
-        print("\nDataset information is selected\n")
-        dataset_info()
-        print()
-        menu()
-    elif choice == 2:
-        print("\nSalary statistics is selected\n")
-        salary_statistics()
-        print()
-        menu()
-    elif choice == 3:
-        print("\nData quality analysis is selected\n")
-        data_quality()
-        print()
-        menu()
-    elif choice == 4:
-        print("\nAge validation is selected\n")
-        age_validation()
-        print()
-        menu()
-    elif choice == 5:
-        print("\nDuplicate analysis is selected\n")
-        duplicate_analysis()
-        print()
-        menu()
-    elif choice == 6:
-        print("\nCity frequency analysis is selected\n")
-        city_freq_analysis()
-        print()
-        menu()
-    elif choice == 7:
-        print("\nMissing values per column is selected\n")
-        missing_values()
-        print()
-        menu()
-    elif choice == 8:
-        print("\nFull analysis is selected\n")
-        dataset_info()
-        salary_statistics()
-        data_quality
-        age_validation()
-        duplicate_analysis()
-        city_freq_analysis()
-        missing_values()
-        print()
-        menu()
-    elif choice == 0:
-        print("Exit is selected\n")
-        continuation = input("Would you like to continue? (y/n): ")
-        while continuation != "y" and continuation != "n":
+    while True:
+        print("""Select an anylysis:
+        1. Dataset information
+        2. Salary statistics
+        3. Data quality analysis
+        4. Age validation
+        5. Duplicate analysis
+        6. City frequency analysis
+        7. Missing values per column
+        8. Full analysis
+        0. Exit""")
+        choice = input("Enter your choice: ")
+        while choice not in {"0", "1", "2", "3", "4", "5", "6", "7", "8"}:
             print("Invalid choice! Please try again!")
+            choice = input("Enter your choice: ")
+
+        if choice == "1":
+            print("\nDataset information is selected\n")
+            dataset_info()
+            print()
+        elif choice == "2":
+            print("\nSalary statistics is selected\n")
+            salary_statistics()
+            print()
+        elif choice == "3":
+            print("\nData quality analysis is selected\n")
+            data_quality()
+            print()
+        elif choice == "4":
+            print("\nAge validation is selected\n")
+            age_validation()
+            print()
+        elif choice == "5":
+            print("\nDuplicate analysis is selected\n")
+            duplicate_analysis()
+            print()
+        elif choice == "6":
+            print("\nCity frequency analysis is selected\n")
+            city_freq_analysis()
+            print()
+        elif choice == "7":
+            print("\nMissing values per column is selected\n")
+            missing_values()
+            print()
+        elif choice == "8":
+            print("\nFull analysis is selected\n")
+            dataset_info()
+            salary_statistics()
+            data_quality()
+            age_validation()
+            duplicate_analysis()
+            city_freq_analysis()
+            missing_values()
+            print()
+        elif choice == "0":
+            print("Exit is selected\n")
             continuation = input("Would you like to continue? (y/n): ")
-        if continuation == "y":
-            menu()
-        elif continuation == "n":
-            print("Thank you! Bye!")
+            while continuation != "y" and continuation != "n":
+                print("Invalid choice! Please try again!")
+                continuation = input("Would you like to continue? (y/n): ")
+            if continuation == "n":
+                print("Thank you! Bye!")
+                break
+            else:
+                pass
 
 menu()
