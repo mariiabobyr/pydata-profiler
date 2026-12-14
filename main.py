@@ -7,18 +7,19 @@ employees=[
     {"id":5, "name":"Julia", "age":-5, "salary":4200, "city":"München"}
 ]
 
-print("=== Welcome to PyDataProfiler ===")
-# MEETING, GREETING, DATA INFORMATION
-username = str(input("What's your name?: ")) # auch ohne str am Anfang geht; str ist default Datentyp bei input
-prog_name = "PyDataProfiler" # PEP 8 Style Guide für Python-Code; Dabei soll man schreiben: variable = variablenname, sondern nicht variable=variablenname
-version = "0.1"
-print("\n", "="*20, "\n")
-print(f"\t{prog_name}", "\n")
-print(f"\tVersion {version}")
-print("\n", "="*20, "\n")
-print(f"Welcome, {username}!")
+def welcome():
+    print("=== Welcome to PyDataProfiler ===")
+    # MEETING, GREETING, DATA INFORMATION
+    username = str(input("What's your name?: ")) # auch ohne str am Anfang geht; str ist default Datentyp bei input
+    prog_name = "PyDataProfiler" # PEP 8 Style Guide für Python-Code; Dabei soll man schreiben: variable = variablenname, sondern nicht variable=variablenname
+    version = "0.1"
+    print("\n", "="*20, "\n")
+    print(f"\t{prog_name}", "\n")
+    print(f"\tVersion {version}")
+    print("\n", "="*20, "\n")
+    print(f"Welcome, {username}!")
 
-print() # auch print("\n")
+    print() # auch print("\n")
 
 def dataset_info():
     # DATA INFORMATION
@@ -209,6 +210,16 @@ def missing_values():
 
     print()
 
+def full_analysis():
+    dataset_info()
+    salary_statistics()
+    data_quality()
+    age_validation()
+    duplicate_analysis()
+    city_freq_analysis()
+    missing_values()
+    print()
+
 def menu():
     while True:
         print("""Select an anylysis:
@@ -256,14 +267,7 @@ def menu():
             print()
         elif choice == "8":
             print("\nFull analysis is selected\n")
-            dataset_info()
-            salary_statistics()
-            data_quality()
-            age_validation()
-            duplicate_analysis()
-            city_freq_analysis()
-            missing_values()
-            print()
+            full_analysis()
         elif choice == "0":
             print("Exit is selected\n")
             continuation = input("Would you like to continue? (y/n): ")
@@ -276,4 +280,8 @@ def menu():
             else:
                 pass
 
-menu()
+def main():
+    welcome()
+    menu()
+
+main()
