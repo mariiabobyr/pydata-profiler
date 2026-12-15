@@ -14,282 +14,303 @@ sample_data = [
      "salary": 2000, "city": "Hamburg"}
 ]
 
-def welcome():
-    print("=== Welcome to PyDataProfiler ===")
-    # MEETING, GREETING, DATA INFORMATION
-    username = str(input("What's your name?: ")) # auch ohne str am Anfang geht; str ist default Datentyp bei input
-    prog_name = "PyDataProfiler" # PEP 8 Style Guide für Python-Code; Dabei soll man schreiben: variable = variablenname, sondern nicht variable=variablenname
-    version = "0.1"
-    print("\n", "="*20, "\n")
-    print(f"\t{prog_name}", "\n")
-    print(f"\tVersion {version}")
-    print("\n", "="*20, "\n")
-    print(f"Welcome, {username}!")
+# def welcome():
+#     print("=== Welcome to PyDataProfiler ===")
+#     # MEETING, GREETING, DATA INFORMATION
+#     username = str(input("What's your name?: ")) # auch ohne str am Anfang geht; str ist default Datentyp bei input
+#     prog_name = "PyDataProfiler" # PEP 8 Style Guide für Python-Code; Dabei soll man schreiben: variable = variablenname, sondern nicht variable=variablenname
+#     version = "0.1"
+#     print("\n", "="*20, "\n")
+#     print(f"\t{prog_name}", "\n")
+#     print(f"\tVersion {version}")
+#     print("\n", "="*20, "\n")
+#     print(f"Welcome, {username}!")
 
-    print() # auch print("\n")
+#     print() # auch print("\n")
 
-def dataset_info(dataset):
+def dataset_info(dataset) -> dict:
     # DATA INFORMATION
     print("=== DATA INFORMATION ===\n")
-    print(f"Number of rows: {len(dataset)}")
-    print(f"Number of columns: {len(dataset[0])}")
-    print(f"Columns: {", ".join(dataset[0].keys())}\n")
-    print(f"Dataset type: {type(dataset).__name__}")
-    print(f"Row type: {type(dataset[0]).__name__}")
 
-print()
+    columns = []
+    for column_name in dataset[0].keys():
+        columns.append(column_name)
 
-def salary_statistics(dataset):
-    # SALARY STATISTICS
-    salaries=[]
-    for sal in dataset:
-        salaries.append(sal.get("salary"))
-    # Alternative: List Comprehension: salaries = [sal.get("salary") for sal in dataset]
-    #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
+    dict = {
+        "row_count": len(dataset),
+        "column_count": len(dataset[0]),
+        "columns": columns,
+        "dataset_type": type(dataset),
+        "row_type": type(dataset[0])
+    }
 
-    total_salary = 0
-    quantity = 0
-    for employee in dataset:
-        total_salary += employee.get("salary")
-        quantity += 1
+    return dict
 
-    print("=== SALARY STATISTICS ===\n")
-    print(f"Total salary: {total_salary:.2f}")
-    # Alternative: total_salary = sum(salaries)
-    avg_salary = total_salary/quantity
-    min_salary = min(salaries)
-    max_salary = max(salaries)
-    print(f"Mean salary: {avg_salary:.2f}")
-    print(f"Minimum salary: {min_salary:.2f}")
-    print(f"Maximum salary: {max_salary:.2f}")
-    print(f"Salary range: {max_salary - min_salary:.2f}")
+def print_dataset_info(info):
+    print(f"Number of rows: {info.get("row_count")}")
+    print(f"Number of columns: {info.get("column_count")}")
+    print(f"Columns: {", ".join(info.get("columns"))}")
+    print(f"Dataset type: {info.get("dataset_type").__name__}")
+    print(f"Row type: {info.get("row_type").__name__}")
 
     print()
 
-def data_quality(dataset):
-    # DATA QUALITY
-    missing_values = 0
+print(dataset_info(employees))
+print(dataset_info(sample_data))
 
-    for employee in dataset:
-        for value in employee.values():
-            if value is None:
-                missing_values += 1
+print(print_dataset_info(dataset_info(employees)))
 
-    total_cells = len(dataset)*len(dataset[0])
-    missing_percentage = (missing_values/total_cells)*100
+# def salary_statistics(dataset):
+#     # SALARY STATISTICS
+#     salaries=[]
+#     for sal in dataset:
+#         salaries.append(sal.get("salary"))
+#     # Alternative: List Comprehension: salaries = [sal.get("salary") for sal in dataset]
+#     #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
 
-    print("=== DATA QUALITY ===\n")
-    print(f"Total cells: {total_cells}")
-    print(f"Missing values: {missing_values}")
-    print(f"Missing percentage: {missing_percentage:.2f}%")
+#     total_salary = 0
+#     quantity = 0
+#     for employee in dataset:
+#         total_salary += employee.get("salary")
+#         quantity += 1
 
-    print()
+#     print("=== SALARY STATISTICS ===\n")
+#     print(f"Total salary: {total_salary:.2f}")
+#     # Alternative: total_salary = sum(salaries)
+#     avg_salary = total_salary/quantity
+#     min_salary = min(salaries)
+#     max_salary = max(salaries)
+#     print(f"Mean salary: {avg_salary:.2f}")
+#     print(f"Minimum salary: {min_salary:.2f}")
+#     print(f"Maximum salary: {max_salary:.2f}")
+#     print(f"Salary range: {max_salary - min_salary:.2f}")
 
-def age_validation(dataset):
-    # INVALID RECORDS
-    invalid_records = []
-    valid_age_counter = 0
-    missing_age_counter = 0
-    invalid_age_counter = 0
+#     print()
 
-    for employee in dataset:
-        age = employee.get("age")
-        if type(age) is int and 0 <= age <= 120:
-            valid_age_counter += 1
-        elif age is None:
-            missing_age_counter += 1
-        else:
-            invalid_age_counter += 1
-            invalid_records.append(employee)
+# def data_quality(dataset):
+#     # DATA QUALITY
+#     missing_values = 0
 
-    print("=== INVALID RECORDS ===\n")
-    for record in invalid_records:
-        print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')}")
+#     for employee in dataset:
+#         for value in employee.values():
+#             if value is None:
+#                 missing_values += 1
 
-    print()
+#     total_cells = len(dataset)*len(dataset[0])
+#     missing_percentage = (missing_values/total_cells)*100
 
-    # VALIDATION SUMMARY
-    print("=== VALIDATION SUMMARY ===\n")
-    print(f"Valid ages: {valid_age_counter}")
-    print(f"Missing ages: {missing_age_counter}")
-    print(f"Invalid ages: {invalid_age_counter}")
-    total = valid_age_counter + invalid_age_counter + missing_age_counter
-    if total == len(dataset):
-        print("Validation check: PASSED")
-    else:
-        print("Validation check: FAILED!")
+#     print("=== DATA QUALITY ===\n")
+#     print(f"Total cells: {total_cells}")
+#     print(f"Missing values: {missing_values}")
+#     print(f"Missing percentage: {missing_percentage:.2f}%")
+
+#     print()
+
+# def age_validation(dataset):
+#     # INVALID RECORDS
+#     invalid_records = []
+#     valid_age_counter = 0
+#     missing_age_counter = 0
+#     invalid_age_counter = 0
+
+#     for employee in dataset:
+#         age = employee.get("age")
+#         if type(age) is int and 0 <= age <= 120:
+#             valid_age_counter += 1
+#         elif age is None:
+#             missing_age_counter += 1
+#         else:
+#             invalid_age_counter += 1
+#             invalid_records.append(employee)
+
+#     print("=== INVALID RECORDS ===\n")
+#     for record in invalid_records:
+#         print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')}")
+
+#     print()
+
+#     # VALIDATION SUMMARY
+#     print("=== VALIDATION SUMMARY ===\n")
+#     print(f"Valid ages: {valid_age_counter}")
+#     print(f"Missing ages: {missing_age_counter}")
+#     print(f"Invalid ages: {invalid_age_counter}")
+#     total = valid_age_counter + invalid_age_counter + missing_age_counter
+#     if total == len(dataset):
+#         print("Validation check: PASSED")
+#     else:
+#         print("Validation check: FAILED!")
         
-    print()
+#     print()
 
-    # VALID AGE ANALYSIS
-    print("=== VALID AGE ANALYSIS ===\n")
-    valid_age = [employee.get("age") for employee in dataset if type(employee.get("age")) is int and 0 <= employee.get("age") <= 120]
-    #print(valid_age) -> [23, 31, 28, 28]
-    mean_valid_age = sum(valid_age)/len(valid_age)
-    print(f"Mean valid age: {mean_valid_age:.2f}")
+#     # VALID AGE ANALYSIS
+#     print("=== VALID AGE ANALYSIS ===\n")
+#     valid_age = [employee.get("age") for employee in dataset if type(employee.get("age")) is int and 0 <= employee.get("age") <= 120]
+#     #print(valid_age) -> [23, 31, 28, 28]
+#     mean_valid_age = sum(valid_age)/len(valid_age)
+#     print(f"Mean valid age: {mean_valid_age:.2f}")
 
-    print()
+#     print()
 
-# Record Signatures: Für jeden Mitarbeiter w. eine hashbare Repräsentation mithilfe eines Tupels erstellt
-# for employee in dataset:
-#     print(tuple(employee.values()))
+# # Record Signatures: Für jeden Mitarbeiter w. eine hashbare Repräsentation mithilfe eines Tupels erstellt
+# # for employee in dataset:
+# #     print(tuple(employee.values()))
 
-def duplicate_analysis(dataset):
-    # Detect Duplicate Records, Analysis: Es geht um Exact Duplicates
-    print("=== DUPLICATES EXPLORING ===\n")
+# def duplicate_analysis(dataset):
+#     # Detect Duplicate Records, Analysis: Es geht um Exact Duplicates
+#     print("=== DUPLICATES EXPLORING ===\n")
 
-    seen_records = set()
-    duplicate_records = []
+#     seen_records = set()
+#     duplicate_records = []
 
-    for employee in dataset:
-        if tuple(employee.items()) not in seen_records:
-            seen_records.add(tuple(employee.items()))
-        else:
-            duplicate_records.append(employee)
+#     for employee in dataset:
+#         if tuple(employee.items()) not in seen_records:
+#             seen_records.add(tuple(employee.items()))
+#         else:
+#             duplicate_records.append(employee)
 
-    duplicate_count = len(dataset)-len(seen_records)
+#     duplicate_count = len(dataset)-len(seen_records)
 
-    print(f"Total records: {len(dataset)}")
-    print(f"Unique records: {len(seen_records)}")
-    print(f"Duplicate records: {duplicate_count}")
-    print(f"Duplicate percentage: {(duplicate_count/len(dataset)) * 100:.2f}%")
+#     print(f"Total records: {len(dataset)}")
+#     print(f"Unique records: {len(seen_records)}")
+#     print(f"Duplicate records: {duplicate_count}")
+#     print(f"Duplicate percentage: {(duplicate_count/len(dataset)) * 100:.2f}%")
 
-    print()
+#     print()
 
-    print("=== DUPLICATE RECORDS ===\n")
-    for record in duplicate_records:
-        print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')} | Salary: {record.get('salary')} | City: {record.get('city')}")
+#     print("=== DUPLICATE RECORDS ===\n")
+#     for record in duplicate_records:
+#         print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')} | Salary: {record.get('salary')} | City: {record.get('city')}")
 
-    print()
+#     print()
 
-def city_freq_analysis(dataset):
-    # Frequency Analysis
-    print("=== CITY FREQUENCY ANALYSIS ===\n")
+# def city_freq_analysis(dataset):
+#     # Frequency Analysis
+#     print("=== CITY FREQUENCY ANALYSIS ===\n")
 
-    cities = []
+#     cities = []
 
-    for employee in dataset:
-        cities.append(employee.get("city"))
+#     for employee in dataset:
+#         cities.append(employee.get("city"))
 
-    city_frequencies = {city: 0 for city in cities}
+#     city_frequencies = {city: 0 for city in cities}
 
-    for city in cities:
-        city_frequencies[city] += 1
-    # Alternative:
-    # for city in cities:
-    #   city_frequencies[city] = city_frequencies.get(city, 0) + 1
+#     for city in cities:
+#         city_frequencies[city] += 1
+#     # Alternative:
+#     # for city in cities:
+#     #   city_frequencies[city] = city_frequencies.get(city, 0) + 1
 
-    for city, anzahl in city_frequencies.items():
-        print(f"{city}: {anzahl} ({(anzahl/len(dataset)) * 100:.2f}%)")
-    print(f"Total: {len(cities)}")
-    print(f"Unique cities: {len(set(cities))}\n")
-    # theoretisch kann man einfach len(city_frequencies)
-    # eingeben und kein extra set erstellen
+#     for city, anzahl in city_frequencies.items():
+#         print(f"{city}: {anzahl} ({(anzahl/len(dataset)) * 100:.2f}%)")
+#     print(f"Total: {len(cities)}")
+#     print(f"Unique cities: {len(set(cities))}\n")
+#     # theoretisch kann man einfach len(city_frequencies)
+#     # eingeben und kein extra set erstellen
 
-    # for city, anzahl in city_frequencies.items():
-    #     balken = "█" * anzahl
-    #     print(f"{city:<10} | {balken} ({anzahl})") # city:<10 bedeutet (minimale Feldbreite), dass der gesamte Block der Länge 10 ist "Berlin    " ... Name der Stadt(6 Buchstaben) und 4 Leerzeichen; Die Länge des Blocks beträgt maximal 10
+#     # for city, anzahl in city_frequencies.items():
+#     #     balken = "█" * anzahl
+#     #     print(f"{city:<10} | {balken} ({anzahl})") # city:<10 bedeutet (minimale Feldbreite), dass der gesamte Block der Länge 10 ist "Berlin    " ... Name der Stadt(6 Buchstaben) und 4 Leerzeichen; Die Länge des Blocks beträgt maximal 10
 
-    print()
+#     print()
 
-def missing_values(dataset):
-    # Missing Values per Column
-    print("=== MISSING VALUES PER COLUMN ===\n")
+# def missing_values(dataset):
+#     # Missing Values per Column
+#     print("=== MISSING VALUES PER COLUMN ===\n")
 
-    column_quality_summary = {key: {} for key in dataset[0].keys()}
+#     column_quality_summary = {key: {} for key in dataset[0].keys()}
 
-    for key in column_quality_summary.keys():
-        column_quality_summary[key].update({"present": 0, "missing": 0, "missing percentage": 0.00})
+#     for key in column_quality_summary.keys():
+#         column_quality_summary[key].update({"present": 0, "missing": 0, "missing percentage": 0.00})
 
-    for employee in dataset:
-        for key in employee.keys():
-            if employee[key] is None:
-                column_quality_summary[key]["missing"] += 1
-            else:
-                column_quality_summary[key]["present"] += 1
+#     for employee in dataset:
+#         for key in employee.keys():
+#             if employee[key] is None:
+#                 column_quality_summary[key]["missing"] += 1
+#             else:
+#                 column_quality_summary[key]["present"] += 1
 
-    for key in column_quality_summary.keys():
-        if column_quality_summary[key]["missing"] >= 1:
-            column_quality_summary[key]["missing percentage"] = column_quality_summary[key]["missing"]/len(dataset) * 100
+#     for key in column_quality_summary.keys():
+#         if column_quality_summary[key]["missing"] >= 1:
+#             column_quality_summary[key]["missing percentage"] = column_quality_summary[key]["missing"]/len(dataset) * 100
 
-    for key in column_quality_summary.keys():
-        print(f"{key}: {column_quality_summary[key]["missing"]} ({(column_quality_summary[key]["missing"]/len(dataset)) * 100:.2f}%)")
+#     for key in column_quality_summary.keys():
+#         print(f"{key}: {column_quality_summary[key]["missing"]} ({(column_quality_summary[key]["missing"]/len(dataset)) * 100:.2f}%)")
 
-    print()
+#     print()
 
-def full_analysis(dataset):
-    dataset_info(dataset)
-    salary_statistics(dataset)
-    data_quality(dataset)
-    age_validation(dataset)
-    duplicate_analysis(dataset)
-    city_freq_analysis(dataset)
-    missing_values(dataset)
-    print()
+# def full_analysis(dataset):
+#     dataset_info(dataset)
+#     salary_statistics(dataset)
+#     data_quality(dataset)
+#     age_validation(dataset)
+#     duplicate_analysis(dataset)
+#     city_freq_analysis(dataset)
+#     missing_values(dataset)
+#     print()
 
-def menu(dataset):
-    while True:
-        print("""Select an anylysis:
-        1. Dataset information
-        2. Salary statistics
-        3. Data quality analysis
-        4. Age validation
-        5. Duplicate analysis
-        6. City frequency analysis
-        7. Missing values per column
-        8. Full analysis
-        0. Exit""")
-        choice = input("Enter your choice: ")
-        while choice not in {"0", "1", "2", "3", "4", "5", "6", "7", "8"}:
-            print("Invalid choice! Please try again!")
-            choice = input("Enter your choice: ")
+# def menu(dataset):
+#     while True:
+#         print("""Select an anylysis:
+#         1. Dataset information
+#         2. Salary statistics
+#         3. Data quality analysis
+#         4. Age validation
+#         5. Duplicate analysis
+#         6. City frequency analysis
+#         7. Missing values per column
+#         8. Full analysis
+#         0. Exit""")
+#         choice = input("Enter your choice: ")
+#         while choice not in {"0", "1", "2", "3", "4", "5", "6", "7", "8"}:
+#             print("Invalid choice! Please try again!")
+#             choice = input("Enter your choice: ")
 
-        if choice == "1":
-            print("\nDataset information is selected\n")
-            dataset_info(dataset)
-            print()
-        elif choice == "2":
-            print("\nSalary statistics is selected\n")
-            salary_statistics(dataset)
-            print()
-        elif choice == "3":
-            print("\nData quality analysis is selected\n")
-            data_quality(dataset)
-            print()
-        elif choice == "4":
-            print("\nAge validation is selected\n")
-            age_validation(dataset)
-            print()
-        elif choice == "5":
-            print("\nDuplicate analysis is selected\n")
-            duplicate_analysis(dataset)
-            print()
-        elif choice == "6":
-            print("\nCity frequency analysis is selected\n")
-            city_freq_analysis(dataset)
-            print()
-        elif choice == "7":
-            print("\nMissing values per column is selected\n")
-            missing_values(dataset)
-            print()
-        elif choice == "8":
-            print("\nFull analysis is selected\n")
-            full_analysis(dataset)
-        elif choice == "0":
-            print("Exit is selected\n")
-            continuation = input("Would you like to continue? (y/n): ")
-            while continuation != "y" and continuation != "n":
-                print("Invalid choice! Please try again!")
-                continuation = input("Would you like to continue? (y/n): ")
-            if continuation == "n":
-                print("Thank you! Bye!")
-                break
-            else:
-                pass
+#         if choice == "1":
+#             print("\nDataset information is selected\n")
+#             dataset_info(dataset)
+#             print()
+#         elif choice == "2":
+#             print("\nSalary statistics is selected\n")
+#             salary_statistics(dataset)
+#             print()
+#         elif choice == "3":
+#             print("\nData quality analysis is selected\n")
+#             data_quality(dataset)
+#             print()
+#         elif choice == "4":
+#             print("\nAge validation is selected\n")
+#             age_validation(dataset)
+#             print()
+#         elif choice == "5":
+#             print("\nDuplicate analysis is selected\n")
+#             duplicate_analysis(dataset)
+#             print()
+#         elif choice == "6":
+#             print("\nCity frequency analysis is selected\n")
+#             city_freq_analysis(dataset)
+#             print()
+#         elif choice == "7":
+#             print("\nMissing values per column is selected\n")
+#             missing_values(dataset)
+#             print()
+#         elif choice == "8":
+#             print("\nFull analysis is selected\n")
+#             full_analysis(dataset)
+#         elif choice == "0":
+#             print("Exit is selected\n")
+#             continuation = input("Would you like to continue? (y/n): ")
+#             while continuation != "y" and continuation != "n":
+#                 print("Invalid choice! Please try again!")
+#                 continuation = input("Would you like to continue? (y/n): ")
+#             if continuation == "n":
+#                 print("Thank you! Bye!")
+#                 break
+#             else:
+#                 pass
 
-def main(dataset):
-    welcome()
-    menu(dataset)
+# def main(dataset):
+#     welcome()
+#     menu(dataset)
 
-main(employees)
+# main(employees)
 #main(sample_data)
