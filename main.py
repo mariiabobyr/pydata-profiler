@@ -55,63 +55,70 @@ sample_data = [
 
 #     print()
 
-def salary_statistics(dataset):
-    # SALARY STATISTICS
-    salaries=[]
-    for sal in dataset:
-        salaries.append(sal.get("salary"))
-    # Alternative: List Comprehension: salaries = [sal.get("salary") for sal in dataset]
-    #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
-    min_salary = min(salaries)
-    max_salary = max(salaries)
+# def salary_statistics(dataset):
+#     # SALARY STATISTICS
+#     salaries=[]
+#     for sal in dataset:
+#         salaries.append(sal.get("salary"))
+#     # Alternative: List Comprehension: salaries = [sal.get("salary") for sal in dataset]
+#     #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
+#     min_salary = min(salaries)
+#     max_salary = max(salaries)
 
-    total_salary = 0
-    quantity = 0
-    for employee in dataset:
-        total_salary += employee.get("salary")
-        quantity += 1
-
-    dict_salary = {
-        "count": quantity,
-        "total": round(total_salary, 2),
-        "mean": round(total_salary/quantity, 2),
-        "minimum": min_salary,
-        "maximum": max_salary,
-        "range": max_salary - min_salary
-    }
-
-    return dict_salary
-
-def print_salary_statistics(salary_stat):
-    print("=== SALARY STATISTICS ===\n")
-    print(f"Total salary: {salary_stat.get("total"):.2f}")
-    print(f"Mean salary: {salary_stat.get("mean"):.2f}")
-    print(f"Minimum salary: {salary_stat.get("minimum"):.2f}")
-    print(f"Maximum salary: {salary_stat.get("maximum"):.2f}")
-    print(f"Salary range: {salary_stat.get("range"):.2f}")
-
-    print()
-
-print_salary_statistics(salary_statistics(employees))
-
-# def data_quality(dataset):
-#     # DATA QUALITY
-#     missing_values = 0
-
+#     total_salary = 0
+#     quantity = 0
 #     for employee in dataset:
-#         for value in employee.values():
-#             if value is None:
-#                 missing_values += 1
+#         total_salary += employee.get("salary")
+#         quantity += 1
 
-#     total_cells = len(dataset)*len(dataset[0])
-#     missing_percentage = (missing_values/total_cells)*100
+#     dict_salary = {
+#         "count": quantity,
+#         "total": round(total_salary, 2),
+#         "mean": round(total_salary/quantity, 2),
+#         "minimum": min_salary,
+#         "maximum": max_salary,
+#         "range": max_salary - min_salary
+#     }
 
-#     print("=== DATA QUALITY ===\n")
-#     print(f"Total cells: {total_cells}")
-#     print(f"Missing values: {missing_values}")
-#     print(f"Missing percentage: {missing_percentage:.2f}%")
+#     return dict_salary
+
+# def print_salary_statistics(salary_stat):
+#     print("=== SALARY STATISTICS ===\n")
+#     print(f"Total salary: {salary_stat.get("total"):.2f}")
+#     print(f"Mean salary: {salary_stat.get("mean"):.2f}")
+#     print(f"Minimum salary: {salary_stat.get("minimum"):.2f}")
+#     print(f"Maximum salary: {salary_stat.get("maximum"):.2f}")
+#     print(f"Salary range: {salary_stat.get("range"):.2f}")
 
 #     print()
+
+def data_quality(dataset):
+    # DATA QUALITY
+    missing_values = 0
+
+    for employee in dataset:
+        for value in employee.values():
+            if value is None:
+                missing_values += 1
+
+    total_cells = len(dataset)*len(dataset[0])
+    missing_percentage = (missing_values/total_cells)*100
+
+    dict_quality ={
+        "total_cells": total_cells,
+        "missing_count": missing_values,
+        "missing_percentage": missing_percentage
+    }
+
+    return dict_quality
+
+def print_data_quality(quality_info):
+    print("=== DATA QUALITY ===\n")
+    print(f"Total cells: {quality_info.get("total_cells")}")
+    print(f"Missing values: {quality_info.get("missing_count")}")
+    print(f"Missing percentage: {quality_info.get("missing_percentage"):.2f}%")
+
+    print()
 
 # def age_validation(dataset):
 #     # INVALID RECORDS
