@@ -28,64 +28,71 @@ sample_data = [
 
 #     print() # auch print("\n")
 
-def dataset_info(dataset) -> dict:
-    # DATA INFORMATION
-    print("=== DATA INFORMATION ===\n")
+# def dataset_info(dataset) -> dict:
+#     # DATA INFORMATION
+#     print("=== DATA INFORMATION ===\n")
 
-    columns = []
-    for column_name in dataset[0].keys():
-        columns.append(column_name)
+#     columns = []
+#     for column_name in dataset[0].keys():
+#         columns.append(column_name)
 
-    dict = {
-        "row_count": len(dataset),
-        "column_count": len(dataset[0]),
-        "columns": columns,
-        "dataset_type": type(dataset),
-        "row_type": type(dataset[0])
+#     dict_info = {
+#         "row_count": len(dataset),
+#         "column_count": len(dataset[0]),
+#         "columns": columns,
+#         "dataset_type": type(dataset),
+#         "row_type": type(dataset[0])
+#     }
+
+#     return dict_info
+
+# def print_dataset_info(info):
+#     print(f"Number of rows: {info.get("row_count")}")
+#     print(f"Number of columns: {info.get("column_count")}")
+#     print(f"Columns: {", ".join(info.get("columns"))}")
+#     print(f"Dataset type: {info.get("dataset_type").__name__}")
+#     print(f"Row type: {info.get("row_type").__name__}")
+
+#     print()
+
+def salary_statistics(dataset):
+    # SALARY STATISTICS
+    salaries=[]
+    for sal in dataset:
+        salaries.append(sal.get("salary"))
+    # Alternative: List Comprehension: salaries = [sal.get("salary") for sal in dataset]
+    #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
+    min_salary = min(salaries)
+    max_salary = max(salaries)
+
+    total_salary = 0
+    quantity = 0
+    for employee in dataset:
+        total_salary += employee.get("salary")
+        quantity += 1
+
+    dict_salary = {
+        "count": quantity,
+        "total": round(total_salary, 2),
+        "mean": round(total_salary/quantity, 2),
+        "minimum": min_salary,
+        "maximum": max_salary,
+        "range": max_salary - min_salary
     }
 
-    return dict
+    return dict_salary
 
-def print_dataset_info(info):
-    print(f"Number of rows: {info.get("row_count")}")
-    print(f"Number of columns: {info.get("column_count")}")
-    print(f"Columns: {", ".join(info.get("columns"))}")
-    print(f"Dataset type: {info.get("dataset_type").__name__}")
-    print(f"Row type: {info.get("row_type").__name__}")
+def print_salary_statistics(salary_stat):
+    print("=== SALARY STATISTICS ===\n")
+    print(f"Total salary: {salary_stat.get("total"):.2f}")
+    print(f"Mean salary: {salary_stat.get("mean"):.2f}")
+    print(f"Minimum salary: {salary_stat.get("minimum"):.2f}")
+    print(f"Maximum salary: {salary_stat.get("maximum"):.2f}")
+    print(f"Salary range: {salary_stat.get("range"):.2f}")
 
     print()
 
-print(dataset_info(employees))
-print(dataset_info(sample_data))
-
-print(print_dataset_info(dataset_info(employees)))
-
-# def salary_statistics(dataset):
-#     # SALARY STATISTICS
-#     salaries=[]
-#     for sal in dataset:
-#         salaries.append(sal.get("salary"))
-#     # Alternative: List Comprehension: salaries = [sal.get("salary") for sal in dataset]
-#     #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
-
-#     total_salary = 0
-#     quantity = 0
-#     for employee in dataset:
-#         total_salary += employee.get("salary")
-#         quantity += 1
-
-#     print("=== SALARY STATISTICS ===\n")
-#     print(f"Total salary: {total_salary:.2f}")
-#     # Alternative: total_salary = sum(salaries)
-#     avg_salary = total_salary/quantity
-#     min_salary = min(salaries)
-#     max_salary = max(salaries)
-#     print(f"Mean salary: {avg_salary:.2f}")
-#     print(f"Minimum salary: {min_salary:.2f}")
-#     print(f"Maximum salary: {max_salary:.2f}")
-#     print(f"Salary range: {max_salary - min_salary:.2f}")
-
-#     print()
+print_salary_statistics(salary_statistics(employees))
 
 # def data_quality(dataset):
 #     # DATA QUALITY
