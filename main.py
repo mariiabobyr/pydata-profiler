@@ -92,33 +92,33 @@ sample_data = [
 
 #     print()
 
-def data_quality(dataset):
-    # DATA QUALITY
-    missing_values = 0
+# def data_quality(dataset):
+#     # DATA QUALITY
+#     missing_values = 0
 
-    for employee in dataset:
-        for value in employee.values():
-            if value is None:
-                missing_values += 1
+#     for employee in dataset:
+#         for value in employee.values():
+#             if value is None:
+#                 missing_values += 1
 
-    total_cells = len(dataset)*len(dataset[0])
-    missing_percentage = (missing_values/total_cells)*100
+#     total_cells = len(dataset)*len(dataset[0])
+#     missing_percentage = (missing_values/total_cells)*100
 
-    dict_quality ={
-        "total_cells": total_cells,
-        "missing_count": missing_values,
-        "missing_percentage": missing_percentage
-    }
+#     dict_quality ={
+#         "total_cells": total_cells,
+#         "missing_count": missing_values,
+#         "missing_percentage": missing_percentage
+#     }
 
-    return dict_quality
+#     return dict_quality
 
-def print_data_quality(quality_info):
-    print("=== DATA QUALITY ===\n")
-    print(f"Total cells: {quality_info.get("total_cells")}")
-    print(f"Missing values: {quality_info.get("missing_count")}")
-    print(f"Missing percentage: {quality_info.get("missing_percentage"):.2f}%")
+# def print_data_quality(quality_info):
+#     print("=== DATA QUALITY ===\n")
+#     print(f"Total cells: {quality_info.get("total_cells")}")
+#     print(f"Missing values: {quality_info.get("missing_count")}")
+#     print(f"Missing percentage: {quality_info.get("missing_percentage"):.2f}%")
 
-    print()
+#     print()
 
 # def age_validation(dataset):
 #     # INVALID RECORDS
@@ -136,6 +136,15 @@ def print_data_quality(quality_info):
 #         else:
 #             invalid_age_counter += 1
 #             invalid_records.append(employee)
+
+#     dict_age_validation = {
+#         "valid_count": valid_age_counter,
+#         "missing_count": missing_age_counter,
+#         "invalid_count": invalid_age_counter
+#         #"mean_valid_age": 
+#     }
+
+#     return dict_age_validation
 
 #     print("=== INVALID RECORDS ===\n")
 #     for record in invalid_records:
@@ -168,6 +177,8 @@ def print_data_quality(quality_info):
 # # Record Signatures: Für jeden Mitarbeiter w. eine hashbare Repräsentation mithilfe eines Tupels erstellt
 # # for employee in dataset:
 # #     print(tuple(employee.values()))
+
+# def print_age_validation():
 
 # def duplicate_analysis(dataset):
 #     # Detect Duplicate Records, Analysis: Es geht um Exact Duplicates
