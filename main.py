@@ -207,13 +207,10 @@ sample_data = [
 #     print()
 
 # def city_freq_analysis(dataset):
-#     # Frequency Analysis
-#     print("=== CITY FREQUENCY ANALYSIS ===\n")
-
 #     cities = []
 
 #     for employee in dataset:
-#         cities.append(employee.get("city"))
+#         cities.append(employee.get('city'))
 
 #     city_frequencies = {city: 0 for city in cities}
 
@@ -221,19 +218,28 @@ sample_data = [
 #         city_frequencies[city] += 1
 #     # Alternative:
 #     # for city in cities:
-#     #   city_frequencies[city] = city_frequencies.get(city, 0) + 1
+#     #   city_frequencies[city] = city_frequencies.get(city, 0) + 1    
 
-#     for city, anzahl in city_frequencies.items():
-#         print(f"{city}: {anzahl} ({(anzahl/len(dataset)) * 100:.2f}%)")
-#     print(f"Total: {len(cities)}")
-#     print(f"Unique cities: {len(set(cities))}\n")
-#     # theoretisch kann man einfach len(city_frequencies)
-#     # eingeben und kein extra set erstellen
+#     relative_frequencies = {city: 0 for city in cities}
 
-#     # for city, anzahl in city_frequencies.items():
-#     #     balken = "█" * anzahl
-#     #     print(f"{city:<10} | {balken} ({anzahl})") # city:<10 bedeutet (minimale Feldbreite), dass der gesamte Block der Länge 10 ist "Berlin    " ... Name der Stadt(6 Buchstaben) und 4 Leerzeichen; Die Länge des Blocks beträgt maximal 10
+#     for city in cities:
+#         relative_frequencies[city] = (city_frequencies.get(city) / len(dataset)) * 100
 
+#     dict_city_freq = {
+#         'total_count': len(cities),
+#         'unique_count': len(set(cities)),
+#         'frequencies': city_frequencies,
+#         'relative_frequencies': relative_frequencies
+#     }
+
+#     return dict_city_freq
+
+# def print_city_freq(city_freq_info):
+#     print("=== CITY FREQUENCY ANALYSIS ===\n")
+#     print(f"Total: {city_freq_info.get('total_count')}")
+#     print(f"Unique cities: {city_freq_info.get('unique_count')}")
+#     for city, anzahl in city_freq_info.get('frequencies').items():
+#         print(f"\t{city}: {anzahl} ({city_freq_info.get('relative_frequencies').get(city):.2f}%)")
 #     print()
 
 # def missing_values(dataset):
