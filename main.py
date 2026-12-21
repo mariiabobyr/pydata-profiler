@@ -25,7 +25,6 @@ sample_data = [
 #     print(f"\tVersion {version}")
 #     print("\n", "="*20, "\n")
 #     print(f"Welcome, {username}!")
-
 #     print() # auch print("\n")
 
 # def dataset_info(dataset) -> dict:
@@ -52,7 +51,6 @@ sample_data = [
 #     print(f"Columns: {", ".join(info.get("columns"))}")
 #     print(f"Dataset type: {info.get("dataset_type").__name__}")
 #     print(f"Row type: {info.get("row_type").__name__}")
-
 #     print()
 
 # def salary_statistics(dataset):
@@ -89,7 +87,6 @@ sample_data = [
 #     print(f"Minimum salary: {salary_stat.get("minimum"):.2f}")
 #     print(f"Maximum salary: {salary_stat.get("maximum"):.2f}")
 #     print(f"Salary range: {salary_stat.get("range"):.2f}")
-
 #     print()
 
 # def data_quality(dataset):
@@ -117,7 +114,6 @@ sample_data = [
 #     print(f"Total cells: {quality_info.get("total_cells")}")
 #     print(f"Missing values: {quality_info.get("missing_count")}")
 #     print(f"Missing percentage: {quality_info.get("missing_percentage"):.2f}%")
-
 #     print()
 
 # def age_validation(dataset):
@@ -163,18 +159,18 @@ sample_data = [
 #     print("=== AGE ANALYSIS ===\n")
 #     print(f"Valid ages: {age_info.get('valid_count')}")
 #     print(f"Missing ages: {age_info.get('missing_count')}")
-#     print(f"Invalid ages: {age_info.get('invalid_count')}\n")
+#     print(f"Invalid ages: {age_info.get('invalid_count')}")
+#     print()
 #     print("=== INVALID RECORDS ===\n")
 #     for employee in age_info.get('invalid_records'):
 #         print(f"ID: {employee.get('id')} | Name: {employee.get('name')} | Age: {employee.get('age')}")
 #     print()
 #     print(f"Mean valid age: {age_info.get('mean_valid_age'):.2f}")
 #     print(f"Validation check: {age_info.get('consistency_check')}")
+#     print()
 
 # def duplicate_analysis(dataset):
 #     # Detect Duplicate Records, Analysis: Es geht um Exact Duplicates
-#     print("=== DUPLICATES EXPLORING ===\n")
-
 #     seen_records = set()
 #     duplicate_records = []
 
@@ -186,17 +182,28 @@ sample_data = [
 
 #     duplicate_count = len(dataset)-len(seen_records)
 
-#     print(f"Total records: {len(dataset)}")
-#     print(f"Unique records: {len(seen_records)}")
-#     print(f"Duplicate records: {duplicate_count}")
-#     print(f"Duplicate percentage: {(duplicate_count/len(dataset)) * 100:.2f}%")
+#     duplicate_percentage = float(duplicate_count/len(dataset) * 100)
 
+#     dict_duplicates  = {
+#         'total_count': len(dataset),
+#         'unique_count': len(seen_records),
+#         'duplicate_count': duplicate_count,
+#         'duplicate_percentage': duplicate_percentage,
+#         'duplicate_records': duplicate_records
+#         }
+
+#     return dict_duplicates
+
+# def print_duplicates_analysis(duplicates_info):
+#     print("=== DUPLICATES EXPLORING ===\n")
+#     print(f"Total records: {duplicates_info.get('total_count')}")
+#     print(f"Unique records: {duplicates_info.get('unique_count')}")
+#     print(f"Duplicate records: {duplicates_info.get('duplicate_count')}")
+#     print(f"Duplicate percentage: {duplicates_info.get('duplicate_percentage'):.2f}%")
 #     print()
-
 #     print("=== DUPLICATE RECORDS ===\n")
-#     for record in duplicate_records:
+#     for record in duplicates_info.get('duplicate_records'):
 #         print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')} | Salary: {record.get('salary')} | City: {record.get('city')}")
-
 #     print()
 
 # def city_freq_analysis(dataset):
