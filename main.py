@@ -123,62 +123,53 @@ sample_data = [
 # def age_validation(dataset):
 #     # INVALID RECORDS
 #     invalid_records = []
+#     valid_age = []
 #     valid_age_counter = 0
 #     missing_age_counter = 0
 #     invalid_age_counter = 0
+#     consistency_check = ""
 
 #     for employee in dataset:
 #         age = employee.get("age")
 #         if type(age) is int and 0 <= age <= 120:
 #             valid_age_counter += 1
+#             valid_age.append(age)
 #         elif age is None:
 #             missing_age_counter += 1
 #         else:
 #             invalid_age_counter += 1
 #             invalid_records.append(employee)
 
+#     mean_valid_age = float(sum(valid_age)/len(valid_age)) 
+
+#     total = valid_age_counter + invalid_age_counter + missing_age_counter
+#     if total == len(dataset):
+#         consistency_check = "PASSED"
+#     else:
+#         consistency_check = "FAILED"
+
 #     dict_age_validation = {
 #         "valid_count": valid_age_counter,
 #         "missing_count": missing_age_counter,
-#         "invalid_count": invalid_age_counter
-#         #"mean_valid_age": 
+#         "invalid_count": invalid_age_counter,
+#         "mean_valid_age": mean_valid_age,
+#         "invalid_records": invalid_records,
+#         "consistency_check": consistency_check
 #     }
 
 #     return dict_age_validation
 
+# def print_age_validation(age_info):
+#     print("=== AGE ANALYSIS ===\n")
+#     print(f"Valid ages: {age_info.get('valid_count')}")
+#     print(f"Missing ages: {age_info.get('missing_count')}")
+#     print(f"Invalid ages: {age_info.get('invalid_count')}\n")
 #     print("=== INVALID RECORDS ===\n")
-#     for record in invalid_records:
-#         print(f"ID: {record.get('id')} | Name: {record.get('name')} | Age: {record.get('age')}")
-
+#     for employee in age_info.get('invalid_records'):
+#         print(f"ID: {employee.get('id')} | Name: {employee.get('name')} | Age: {employee.get('age')}")
 #     print()
-
-#     # VALIDATION SUMMARY
-#     print("=== VALIDATION SUMMARY ===\n")
-#     print(f"Valid ages: {valid_age_counter}")
-#     print(f"Missing ages: {missing_age_counter}")
-#     print(f"Invalid ages: {invalid_age_counter}")
-#     total = valid_age_counter + invalid_age_counter + missing_age_counter
-#     if total == len(dataset):
-#         print("Validation check: PASSED")
-#     else:
-#         print("Validation check: FAILED!")
-        
-#     print()
-
-#     # VALID AGE ANALYSIS
-#     print("=== VALID AGE ANALYSIS ===\n")
-#     valid_age = [employee.get("age") for employee in dataset if type(employee.get("age")) is int and 0 <= employee.get("age") <= 120]
-#     #print(valid_age) -> [23, 31, 28, 28]
-#     mean_valid_age = sum(valid_age)/len(valid_age)
-#     print(f"Mean valid age: {mean_valid_age:.2f}")
-
-#     print()
-
-# # Record Signatures: Für jeden Mitarbeiter w. eine hashbare Repräsentation mithilfe eines Tupels erstellt
-# # for employee in dataset:
-# #     print(tuple(employee.values()))
-
-# def print_age_validation():
+#     print(f"Mean valid age: {age_info.get('mean_valid_age'):.2f}")
+#     print(f"Validation check: {age_info.get('consistency_check')}")
 
 # def duplicate_analysis(dataset):
 #     # Detect Duplicate Records, Analysis: Es geht um Exact Duplicates
