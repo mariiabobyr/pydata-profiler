@@ -17,35 +17,34 @@ sample_data = [
 def welcome():
     print("=== Welcome to PyDataProfiler ===")
     # MEETING, GREETING, DATA INFORMATION
-    username = str(input("What's your name?: ")) # auch ohne str am Anfang geht; str ist default Datentyp bei input
-    prog_name = "PyDataProfiler" # PEP 8 Style Guide für Python-Code; Dabei soll man schreiben: variable = variablenname, sondern nicht variable=variablenname
-    version = "0.1"
+    username = input("What's your name?: ") # auch ohne str am Anfang geht; str ist default Datentyp bei input
+    PROGRAM_NAME = "PyDataProfiler" # PEP 8 Style Guide für Python-Code; Dabei soll man schreiben: variable = variablenname, sondern nicht variable=variablenname
+    VERSION = "0.1"
     print("\n", "="*20, "\n")
-    print(f"\t{prog_name}", "\n")
-    print(f"\tVersion {version}")
+    print(f"\t{PROGRAM_NAME}", "\n")
+    print(f"\tVersion {VERSION}")
     print("\n", "="*20, "\n")
     print(f"Welcome, {username}!")
     print() # auch print("\n")
 
 def dataset_info(dataset) -> dict:
-    # DATA INFORMATION
-    print("=== DATA INFORMATION ===\n")
-
     columns = []
     for column_name in dataset[0].keys():
         columns.append(column_name)
+    # Alternative: columns = list(dataset[0].keys())
 
     dict_info = {
         "row_count": len(dataset),
         "column_count": len(dataset[0]),
         "columns": columns,
-        "dataset_type": type(dataset),
-        "row_type": type(dataset[0])
+        "dataset_type": type(dataset).__name__,
+        "row_type": type(dataset[0]).__name__
     }
 
     return dict_info
 
 def print_dataset_info(info):
+    print("=== DATA INFORMATION ===\n")
     print(f"Number of rows: {info.get("row_count")}")
     print(f"Number of columns: {info.get("column_count")}")
     print(f"Columns: {", ".join(info.get("columns"))}")
