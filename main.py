@@ -242,30 +242,38 @@ sample_data = [
 #         print(f"\t{city}: {anzahl} ({city_freq_info.get('relative_frequencies').get(city):.2f}%)")
 #     print()
 
-# def missing_values(dataset):
-#     # Missing Values per Column
-#     print("=== MISSING VALUES PER COLUMN ===\n")
+def missing_values(dataset):
+    column_quality_summary = {key: {} for key in dataset[0].keys()}
 
-#     column_quality_summary = {key: {} for key in dataset[0].keys()}
+    for key in column_quality_summary.keys():
+        column_quality_summary[key].update({"present": 0, "missing": 0, "missing_percentage": 0.00})
 
-#     for key in column_quality_summary.keys():
-#         column_quality_summary[key].update({"present": 0, "missing": 0, "missing percentage": 0.00})
+    for employee in dataset:
+        for key in employee.keys():
+            if employee[key] is None:
+                column_quality_summary[key]["missing"] += 1
+            else:
+                column_quality_summary[key]["present"] += 1
 
-#     for employee in dataset:
-#         for key in employee.keys():
-#             if employee[key] is None:
-#                 column_quality_summary[key]["missing"] += 1
-#             else:
-#                 column_quality_summary[key]["present"] += 1
+    for key in column_quality_summary.keys():
+        if column_quality_summary[key]["missing"] >= 1:
+            column_quality_summary[key]["missing_percentage"] = column_quality_summary[key]["missing"]/len(dataset) * 100
 
-#     for key in column_quality_summary.keys():
-#         if column_quality_summary[key]["missing"] >= 1:
-#             column_quality_summary[key]["missing percentage"] = column_quality_summary[key]["missing"]/len(dataset) * 100
+    dict_missing_values = {
+        'id': column_quality_summary.get('id'),
+        'name': column_quality_summary.get('name'),
+        'age': column_quality_summary.get('age'),
+        'salary': column_quality_summary.get('salary'),
+        'city': column_quality_summary.get('city')
+    }
 
-#     for key in column_quality_summary.keys():
-#         print(f"{key}: {column_quality_summary[key]["missing"]} ({(column_quality_summary[key]["missing"]/len(dataset)) * 100:.2f}%)")
+    return dict_missing_values
 
-#     print()
+def print_missing_values(missing_values_info):
+    print("=== MISSING VALUES PER COLUMN ===\n")
+    for key in missing_values_info.keys():
+        print(f"{key}: {missing_values_info[key]["missing"]} ({(missing_values_info[key]["missing_percentage"]):.2f}%)")
+    print()
 
 # def full_analysis(dataset):
 #     dataset_info(dataset)
