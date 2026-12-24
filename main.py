@@ -14,6 +14,15 @@ sample_data = [
      "salary": 2000, "city": "Hamburg"}
 ]
 
+list1 = []
+
+list2 = [
+    {"th": 1, "ld": "Alex", "dr": 20,
+    "salary": 1000},
+    {"id": 2, "name": "Emma", "age": 25,
+    "salary": 2000, "city": "Hamburg"}
+]
+
 def welcome():
     print("=== Welcome to PyDataProfiler ===")
     # MEETING, GREETING, DATA INFORMATION
@@ -27,6 +36,18 @@ def welcome():
     print(f"Welcome, {username}!")
     print() # auch print("\n")
 
+def get_columns(dataset):
+    columns = []
+
+    for record in dataset:
+        for key in record.keys():
+            column = key
+
+            if column not in columns:
+                columns.append(column)
+
+    return columns
+
 def dataset_info(dataset) -> dict:
     columns = []
     for column_name in dataset[0].keys():
@@ -35,7 +56,7 @@ def dataset_info(dataset) -> dict:
 
     dict_info = {
         "row_count": len(dataset),
-        "column_count": len(dataset[0]),
+        "column_count": len(len(get_columns(dataset))),
         "columns": columns,
         "dataset_type": type(dataset).__name__,
         "row_type": type(dataset[0]).__name__
