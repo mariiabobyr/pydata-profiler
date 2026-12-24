@@ -122,8 +122,11 @@ def data_quality(dataset):
             if value is None:
                 missing_values += 1
 
-    total_cells = len(dataset)*len(dataset[0])
-    missing_percentage = (missing_values/total_cells)*100
+    total_cells = len(dataset)*len(get_columns(dataset))
+    if total_cells != 0:
+        missing_percentage = (missing_values/total_cells)*100
+    else:
+        missing_percentage = 0.00
 
     dict_quality ={
         "total_cells": total_cells,
