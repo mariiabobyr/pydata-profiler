@@ -48,18 +48,18 @@ def get_columns(dataset):
 
     return columns
 
-def dataset_info(dataset) -> dict:
-    columns = []
-    for column_name in dataset[0].keys():
-        columns.append(column_name)
-    # Alternative: columns = list(dataset[0].keys())
+def dataset_info(dataset):
+
+    row_type = type(dataset[0]).__name__
+    if len(dataset) == 0:
+        row_type = None
 
     dict_info = {
         "row_count": len(dataset),
-        "column_count": len(len(get_columns(dataset))),
-        "columns": columns,
+        "column_count": len(get_columns(dataset)),
+        "columns": get_columns(dataset),
         "dataset_type": type(dataset).__name__,
-        "row_type": type(dataset[0]).__name__
+        "row_type": row_type
     }
 
     return dict_info
@@ -73,40 +73,44 @@ def print_dataset_info(info):
     print(f"Row type: {info.get("row_type").__name__}")
     print()
 
-def salary_statistics(dataset):
-    # SALARY STATISTICS
-    salaries=[]
-    for sal in dataset:
-        salaries.append(sal.get("salary"))
-    # Alternative: List Comprehension: salaries = [sal.get("salary") for sal in dataset]
-    #print(salaries) -> [3200, 4100, 3500, 3900, 3900, 4200]
-    min_salary = min(salaries)
-    max_salary = max(salaries)
+def numerical_statistics(dataset, column):
+    # NUMERICAL STATISTICS
+    num_values = []
+    for data in dataset:
+        if type(data.get(column)) in (int, float):
+            num_values.append(data.get(column))
+    # Alternative: List Comprehension: num_values = [data.get(column) for data in dataset]
+    #print(num_values) -> [3200, 4100, 3500, 3900, 3900, 4200]
+    total = sum(num_values)
+    count = len(num_values)
+    minimum = min(num_values) 
+    maximum = max(num_values) 
 
-    total_salary = 0
-    quantity = 0
-    for employee in dataset:
-        total_salary += employee.get("salary")
-        quantity += 1
-
-    dict_salary = {
-        "count": quantity,
-        "total": round(total_salary, 2),
-        "mean": round(total_salary/quantity, 2),
-        "minimum": min_salary,
-        "maximum": max_salary,
-        "range": max_salary - min_salary
+    dict_num = {
+        "count": count,
+        "total": round(total, 2),
+        "mean": round(total/count, 2),
+        "minimum": minimum,
+        "maximum": maximum,
+        "range": maximum - minimum
     }
 
-    return dict_salary
+    return dict_num
 
-def print_salary_statistics(salary_stat):
-    print("=== SALARY STATISTICS ===\n")
-    print(f"Total salary: {salary_stat.get("total"):.2f}")
-    print(f"Mean salary: {salary_stat.get("mean"):.2f}")
-    print(f"Minimum salary: {salary_stat.get("minimum"):.2f}")
-    print(f"Maximum salary: {salary_stat.get("maximum"):.2f}")
-    print(f"Salary range: {salary_stat.get("range"):.2f}")
+def print_numerical_statistics(numerical_stat):
+    print("=== NUMERICAL STATISTICS ===\n")
+    if type(numerical_stat.get("total")) in (int, float):
+        print(f"Total: {numerical_stat.get("total"):.2f}")
+    elif type(numerical_stat.get("mean")) in (int, float):
+        print(f"Mean: {numerical_stat.get("mean"):.2f}")
+    elif type(numerical_stat.get("minimum")) in (int, float):
+        print(f"Minimum: {numerical_stat.get("minimum"):.2f}")
+    elif type(numerical_stat.get("maximum")) in (int, float):
+        print(f"Maximum: {numerical_stat.get("maximum"):.2f}")
+    elif type(numerical_stat.get("range")) in (int, float):
+        print(f"Range: {numerical_stat.get("range"):.2f}")
+    else:
+        print("N/A")
     print()
 
 def data_quality(dataset):
@@ -297,7 +301,7 @@ def print_missing_values(missing_values_info):
 
 def full_analysis(dataset):
     print_dataset_info(dataset_info(dataset))
-    print_salary_statistics(salary_statistics(dataset))
+    print_numerical_statistics(numerical_statistics(dataset, "salary"))
     print_data_quality(data_quality(dataset))
     print_age_validation(age_validation(dataset))
     print_duplicates_analysis(duplicate_analysis(dataset))
@@ -328,7 +332,7 @@ def menu(dataset):
             print()
         elif choice == "2":
             print("\nSalary statistics is selected\n")
-            print_salary_statistics(salary_statistics(dataset))
+            print_numerical_statistics(numerical_statistics(dataset, "salary"))
             print()
         elif choice == "3":
             print("\nData quality analysis is selected\n")
