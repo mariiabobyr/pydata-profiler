@@ -143,46 +143,47 @@ def print_data_quality(quality_info):
     print(f"Missing percentage: {quality_info.get("missing_percentage"):.2f}%")
     print()
 
-def age_validation(dataset):
+def numerical_validation(dataset, column, min_value, max_value, integer_only=False):
     # INVALID RECORDS
     invalid_records = []
-    valid_age = []
-    valid_age_counter = 0
-    missing_age_counter = 0
-    invalid_age_counter = 0
+    valid_values = []
+    valid_values_counter = 0
+    missing_values_counter = 0
+    invalid_values_counter = 0
     consistency_check = ""
 
-    for employee in dataset:
-        age = employee.get("age")
-        if type(age) is int and 0 <= age <= 120:
-            valid_age_counter += 1
-            valid_age.append(age)
+    for data in dataset:
+        age = data.get(column)
+        if type(age) is int and min_value <= age <= max_value:
+            valid_values_counter += 1
+            valid_values.append(age)
         elif age is None:
-            missing_age_counter += 1
+            missing_values_counter += 1
         else:
-            invalid_age_counter += 1
-            invalid_records.append(employee)
+            invalid_values_counter += 1
+            invalid_records.append(data)
 
-    mean_valid_age = float(sum(valid_age)/len(valid_age)) 
+    if len(valid_values) != 0:
+        mean_valid_values = sum(valid_values)/len(valid_values)
 
-    total = valid_age_counter + invalid_age_counter + missing_age_counter
+    total = valid_values_counter + invalid_values_counter + missing_values_counter
     if total == len(dataset):
         consistency_check = "PASSED"
     else:
         consistency_check = "FAILED"
 
     dict_age_validation = {
-        "valid_count": valid_age_counter,
-        "missing_count": missing_age_counter,
-        "invalid_count": invalid_age_counter,
-        "mean_valid_age": mean_valid_age,
+        "valid_count": valid_values_counter,
+        "missing_count": missing_values_counter,
+        "invalid_count": invalid_values_counter,
+        "mean_valid_value": mean_valid_values,
         "invalid_records": invalid_records,
         "consistency_check": consistency_check
     }
 
     return dict_age_validation
 
-def print_age_validation(age_info):
+def print_numerical_validation(age_info):
     print("=== AGE ANALYSIS ===\n")
     print(f"Valid ages: {age_info.get('valid_count')}")
     print(f"Missing ages: {age_info.get('missing_count')}")
@@ -192,7 +193,7 @@ def print_age_validation(age_info):
     for employee in age_info.get('invalid_records'):
         print(f"ID: {employee.get('id')} | Name: {employee.get('name')} | Age: {employee.get('age')}")
     print()
-    print(f"Mean valid age: {age_info.get('mean_valid_age'):.2f}")
+    print(f"Mean valid age: {age_info.get('mean_valid_value'):.2f}")
     print(f"Validation check: {age_info.get('consistency_check')}")
     print()
 
@@ -306,7 +307,7 @@ def full_analysis(dataset):
     print_dataset_info(dataset_info(dataset))
     print_numerical_statistics(numerical_statistics(dataset, "salary"))
     print_data_quality(data_quality(dataset))
-    print_age_validation(age_validation(dataset))
+    print_numerical_validation(numerical_validation(dataset, "age", 0, 120, True))
     print_duplicates_analysis(duplicate_analysis(dataset))
     print_city_freq(city_freq_analysis(dataset))
     print_missing_values(missing_values(dataset))
@@ -343,7 +344,7 @@ def menu(dataset):
             print()
         elif choice == "4":
             print("\nAge validation is selected\n")
-            print_age_validation(age_validation(dataset))
+            print_numerical_validation(numerical_validation(dataset, "age", 0, 120, True))
             print()
         elif choice == "5":
             print("\nDuplicate analysis is selected\n")
